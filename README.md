@@ -1,7 +1,19 @@
 # Context Vault
 
-Context Vault is a small local CLI for keeping Codex thread context recoverable
-when remote compacting is unavailable.
+中文简介：
+
+Context Vault 是一个轻量级本地 CLI，用于在 Codex 远程 compact 不可用时，
+按线程保存、恢复和交接项目上下文。它把上下文统一保存在工具目录中，
+通过 thread ID 隔离不同会话，并记录 Git 状态、变更文件和 handoff 信息，
+方便在新线程里快速续接工作。
+
+English Overview:
+
+Context Vault is a lightweight local CLI for saving, restoring, and handing off
+Codex thread context when remote compacting is unavailable. It keeps context in
+a central tool directory, isolates sessions by thread ID, and captures Git
+state, changed files, and handoff notes so work can resume quickly in a new
+thread.
 
 The context store lives in the tool directory, not inside each project:
 
