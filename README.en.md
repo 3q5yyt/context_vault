@@ -8,6 +8,10 @@ keeps context in a central tool directory, isolates sessions by thread ID, and
 captures Git state, changed files, and handoff notes so work can resume
 quickly in a new thread.
 
+It now also supports structured thread state on top of plain checkpoints:
+tasks, decisions, and risks are recorded as typed events in `timeline.jsonl`
+and surfaced directly in `snapshot.md` and `handoff.md`.
+
 The context store lives in the tool directory, not inside each project:
 
 ```text
@@ -20,9 +24,11 @@ The context store lives in the tool directory, not inside each project:
   thread_contexts/
     index.json
     README.md
+    search.sqlite3   # Auto-refreshed SQLite FTS search index.
     threads/
       <thread-id>/
-        handoff.md       # Read or restore this first.
+        snapshot.md      # Default resume snapshot with session guide.
+        handoff.md       # Broader handoff when snapshot is not enough.
         thread.md        # Chronological checkpoint summary for this thread only.
         timeline.jsonl   # Raw checkpoint events for this thread only.
         decisions.md     # Optional decisions for this thread.
@@ -34,6 +40,10 @@ The context store lives in the tool directory, not inside each project:
 `--root` is still useful, but only for inspection. It tells the tool which
 project's Git state, changed files, and diff stats to record. It no longer
 controls where the context is stored.
+
+`todo.md` and `decisions.md` still work as optional manual notes, but the
+recommended flow is to use the structured `task`, `decision`, and `risk`
+commands so the handoff can reflect current state more reliably.
 
 ## Codex Workflow
 
@@ -74,9 +84,11 @@ $ctx = "C:\tools\codex-thread-context-vault\ctx.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File $ctx restore 20260408-context-vault-design
 ```
 
-The command prints the saved `handoff.md`, including the original project root.
-Only inspect the same thread directory's `thread.md` or `timeline.jsonl` if the
-handoff is not enough.
+The command now prints the saved `snapshot.md` by default, including a concise
+resume snapshot and session guide. Use `restore --handoff` when you want the
+broader handoff document instead. Only inspect the same thread directory's
+`thread.md` or `timeline.jsonl` if the snapshot and handoff are still not
+enough.
 
 ## Commands
 
@@ -85,14 +97,28 @@ handoff is not enough.
 .\ctx.ps1 --root <project> --thread <thread-id> init --title "Readable title"
 .\ctx.ps1 --root <project> --thread <thread-id> save "Checkpoint text"
 .\ctx.ps1 --root <project> --thread <thread-id> status
+.\ctx.ps1 --root <project> --thread <thread-id> snapshot --print
 .\ctx.ps1 --root <project> --thread <thread-id> handoff --print
 .\ctx.ps1 --root <project> --thread <thread-id> search "keyword"
+.\ctx.ps1 --root <project> --thread <thread-id> doctor
+.\ctx.ps1 --root <project> --thread <thread-id> prune
+.\ctx.ps1 --root <project> --thread <thread-id> prune --apply
+.\ctx.ps1 --root <project> --thread <thread-id> task add "Implement FTS search" --status in_progress
+.\ctx.ps1 --root <project> --thread <thread-id> task done <task-id> "Completed initial implementation"
+.\ctx.ps1 --root <project> --thread <thread-id> task list --all
+.\ctx.ps1 --root <project> --thread <thread-id> decision add "Prefer structured events before SQLite"
+.\ctx.ps1 --root <project> --thread <thread-id> decision list
+.\ctx.ps1 --root <project> --thread <thread-id> risk add "Manual notes may drift from structured state"
+.\ctx.ps1 --root <project> --thread <thread-id> risk close <risk-id> "Structured handoff now covers this"
+.\ctx.ps1 --root <project> --thread <thread-id> risk list --all
 .\ctx.ps1 restore <thread-id>
+.\ctx.ps1 restore <thread-id> --handoff
 .\ctx.ps1 threads
 ```
 
-`search` only searches the selected thread by default. Use `--all` only when
-you explicitly want to search across thread boundaries.
+`search` only searches the selected thread by default. It now refreshes a
+SQLite FTS index on demand instead of scanning files line by line. Use `--all`
+only when you explicitly want to search across thread boundaries.
 
 ## Suggested User Prompts
 
@@ -109,12 +135,23 @@ Please use Codex Thread Context Vault to restore thread ID 20260408-context-vaul
 Only read the context for that thread ID and do not read other threads.
 ```
 
+Track active work inside the same thread:
+
+```text
+Please record a task in Context Vault: "Implement FTS-backed search", mark it in progress, and keep future handoffs aligned with that task.
+```
+
 ## Notes
 
 - The tool is offline and uses only the Python standard library.
 - `thread_contexts/` is generated locally and is not intended to be committed.
 - It does not call or depend on Codex remote compacting.
 - It records Git branch, commit, changed paths, and diff stats.
+- Structured `task`, `decision`, and `risk` commands write typed events into `timeline.jsonl`.
+- `snapshot.md` is the default resume surface and includes a lightweight session guide.
+- `search` maintains an auto-refreshed SQLite FTS index in `thread_contexts/search.sqlite3`.
+- `doctor` checks thread files, derived resume docs, and search index health.
+- `prune` previews stale derived metadata by default; use `--apply` to remove it.
 - Keep checkpoint messages specific; the local generator cannot infer hidden
   intent that was never saved.
 - Thread isolation depends on consistently reusing the same `--thread` ID for
