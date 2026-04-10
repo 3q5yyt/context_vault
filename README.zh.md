@@ -1,16 +1,16 @@
-# Context Vault
+# Codex Thread Context Vault
 
 语言：中文 | [English](./README.en.md)
 
-Context Vault 是一个轻量级本地 CLI，用于在 Codex 远程 compact 不可用时，
-保存、恢复和交接线程上下文。它把上下文统一保存在工具目录中，
-通过 thread ID 隔离不同会话，并记录 Git 状态、变更文件和 handoff 信息，
-方便在新线程中快速续接工作。
+Codex Thread Context Vault 是一个轻量级本地 CLI，用于在 Codex 远程
+compact 不可用时，保存、恢复和交接线程上下文。它把上下文统一保存在
+工具目录中，通过 thread ID 隔离不同会话，并记录 Git 状态、变更文件和
+handoff 信息，方便在新线程中快速续接工作。
 
 上下文存储位于工具目录，而不是各个项目目录内部：
 
 ```text
-C:\tools\context_vault\
+C:\tools\codex-thread-context-vault\
   context_vault.py
   ctx.ps1
   README.md
@@ -45,11 +45,11 @@ Git 状态、变更文件和 diff 统计；它不再决定上下文保存到哪�
 示例：
 
 ```powershell
-$ctx = "C:\tools\context_vault\ctx.ps1"
+$ctx = "C:\tools\codex-thread-context-vault\ctx.ps1"
 $project = "C:\projects\sample-app"
 $thread = "20260408-context-vault-design"
 
-powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --thread $thread init --title "Context Vault design thread"
+powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --thread $thread init --title "Codex Thread Context Vault design thread"
 
 powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --thread $thread save "当前目标：设计按线程隔离的上下文记录。已完成：工具将上下文集中存储在工具目录，并通过 thread ID 区分。下一步：新线程用 restore <thread-id> 恢复。"
 ```
@@ -57,7 +57,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --threa
 Codex 也可以自动生成 thread ID：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project new-thread "Context Vault design thread"
+powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project new-thread "Codex Thread Context Vault design thread"
 ```
 
 该命令会输出新生成的 ID。后续的 `--thread` 调用都使用这个 ID 即可。
@@ -67,7 +67,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project new-thr
 在新的 Codex 线程中，使用 thread ID：
 
 ```powershell
-$ctx = "C:\tools\context_vault\ctx.ps1"
+$ctx = "C:\tools\codex-thread-context-vault\ctx.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File $ctx restore 20260408-context-vault-design
 ```
 
@@ -102,7 +102,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $ctx restore 20260408-contex
 在新线程中恢复：
 
 ```text
-请使用 Context Vault 恢复 thread ID：20260408-context-vault-design。
+请使用 Codex Thread Context Vault 恢复 thread ID：20260408-context-vault-design。
 只读取该 thread ID 对应的上下文，不要读取其他线程。
 ```
 

@@ -173,9 +173,9 @@ def ensure_vault_root(paths: Paths) -> None:
     )
     write_if_missing(
         paths.readme,
-        "# Codex Context Vault\n\n"
+        "# Codex Thread Context Vault\n\n"
         "This directory stores local recovery context for Codex threads.\n"
-        "The store lives next to the Context Vault tool, not inside each project.\n\n"
+        "The store lives next to the Codex Thread Context Vault tool, not inside each project.\n\n"
         "Thread contexts are isolated under `threads/<thread-id>/`.\n\n"
         "Default resume flow for a new Codex thread:\n\n"
         "1. Run `ctx restore <thread-id>` or read `threads/<thread-id>/handoff.md`.\n"

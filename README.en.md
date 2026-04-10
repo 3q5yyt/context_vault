@@ -1,17 +1,17 @@
-# Context Vault
+# Codex Thread Context Vault
 
 Language: [中文](./README.zh.md) | English
 
-Context Vault is a lightweight local CLI for saving, restoring, and handing off
-Codex thread context when remote compacting is unavailable. It keeps context in
-a central tool directory, isolates sessions by thread ID, and captures Git
-state, changed files, and handoff notes so work can resume quickly in a new
-thread.
+Codex Thread Context Vault is a lightweight local CLI for saving, restoring,
+and handing off Codex thread context when remote compacting is unavailable. It
+keeps context in a central tool directory, isolates sessions by thread ID, and
+captures Git state, changed files, and handoff notes so work can resume
+quickly in a new thread.
 
 The context store lives in the tool directory, not inside each project:
 
 ```text
-C:\tools\context_vault\
+ C:\tools\codex-thread-context-vault\
   context_vault.py
   ctx.ps1
   README.md
@@ -48,11 +48,11 @@ When you tell Codex "记录当前线程上下文", Codex should:
 Example:
 
 ```powershell
-$ctx = "C:\tools\context_vault\ctx.ps1"
+$ctx = "C:\tools\codex-thread-context-vault\ctx.ps1"
 $project = "C:\projects\sample-app"
 $thread = "20260408-context-vault-design"
 
-powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --thread $thread init --title "Context Vault design thread"
+powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --thread $thread init --title "Codex Thread Context Vault design thread"
 
 powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --thread $thread save "Current goal: design thread-isolated context storage. Done: the tool now stores context centrally in the tool directory and separates sessions by thread ID. Next: restore it in a new thread with restore <thread-id>."
 ```
@@ -60,7 +60,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --threa
 Codex can also create a generated thread ID:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project new-thread "Context Vault design thread"
+powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project new-thread "Codex Thread Context Vault design thread"
 ```
 
 The command prints the new ID. Use that ID in later `--thread` calls.
@@ -70,7 +70,7 @@ The command prints the new ID. Use that ID in later `--thread` calls.
 In a new Codex thread, use the thread ID:
 
 ```powershell
-$ctx = "C:\tools\context_vault\ctx.ps1"
+$ctx = "C:\tools\codex-thread-context-vault\ctx.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File $ctx restore 20260408-context-vault-design
 ```
 
@@ -105,7 +105,7 @@ Please save the current thread context. Use thread ID 20260408-context-vault-des
 Restore in a new thread:
 
 ```text
-Please use Context Vault to restore thread ID 20260408-context-vault-design.
+Please use Codex Thread Context Vault to restore thread ID 20260408-context-vault-design.
 Only read the context for that thread ID and do not read other threads.
 ```
 
