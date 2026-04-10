@@ -10,7 +10,7 @@ Context Vault 是一个轻量级本地 CLI，用于在 Codex 远程 compact 不�
 上下文存储位于工具目录，而不是各个项目目录内部：
 
 ```text
-D:\Data\zhao-project\zhao-project\tools\context_vault\
+C:\tools\context_vault\
   context_vault.py
   ctx.ps1
   README.md
@@ -45,8 +45,8 @@ Git 状态、变更文件和 diff 统计；它不再决定上下文保存到哪�
 示例：
 
 ```powershell
-$ctx = "D:\Data\zhao-project\zhao-project\tools\context_vault\ctx.ps1"
-$project = "D:\Data\Projects-zh\nimble-widget_edit-master\new_nimbleWidget"
+$ctx = "C:\tools\context_vault\ctx.ps1"
+$project = "C:\projects\sample-app"
 $thread = "20260408-context-vault-design"
 
 powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --thread $thread init --title "Context Vault design thread"
@@ -67,7 +67,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project new-thr
 在新的 Codex 线程中，使用 thread ID：
 
 ```powershell
-$ctx = "D:\Data\zhao-project\zhao-project\tools\context_vault\ctx.ps1"
+$ctx = "C:\tools\context_vault\ctx.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File $ctx restore 20260408-context-vault-design
 ```
 
@@ -96,7 +96,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $ctx restore 20260408-contex
 保存当前线程：
 
 ```text
-请记录当前线程上下文，thread ID 使用 20260408-context-vault-design，项目目录是 D:\Data\Projects-zh\nimble-widget_edit-master\new_nimbleWidget。
+请记录当前线程上下文，thread ID 使用 20260408-context-vault-design，项目目录是 C:\projects\sample-app。
 ```
 
 在新线程中恢复：

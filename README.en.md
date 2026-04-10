@@ -11,7 +11,7 @@ thread.
 The context store lives in the tool directory, not inside each project:
 
 ```text
-D:\Data\zhao-project\zhao-project\tools\context_vault\
+C:\tools\context_vault\
   context_vault.py
   ctx.ps1
   README.md
@@ -48,8 +48,8 @@ When you tell Codex "记录当前线程上下文", Codex should:
 Example:
 
 ```powershell
-$ctx = "D:\Data\zhao-project\zhao-project\tools\context_vault\ctx.ps1"
-$project = "D:\Data\Projects-zh\nimble-widget_edit-master\new_nimbleWidget"
+$ctx = "C:\tools\context_vault\ctx.ps1"
+$project = "C:\projects\sample-app"
 $thread = "20260408-context-vault-design"
 
 powershell -NoProfile -ExecutionPolicy Bypass -File $ctx --root $project --thread $thread init --title "Context Vault design thread"
@@ -70,7 +70,7 @@ The command prints the new ID. Use that ID in later `--thread` calls.
 In a new Codex thread, use the thread ID:
 
 ```powershell
-$ctx = "D:\Data\zhao-project\zhao-project\tools\context_vault\ctx.ps1"
+$ctx = "C:\tools\context_vault\ctx.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File $ctx restore 20260408-context-vault-design
 ```
 
@@ -99,7 +99,7 @@ you explicitly want to search across thread boundaries.
 Save the current thread:
 
 ```text
-Please save the current thread context. Use thread ID 20260408-context-vault-design and project directory D:\Data\Projects-zh\nimble-widget_edit-master\new_nimbleWidget.
+Please save the current thread context. Use thread ID 20260408-context-vault-design and project directory C:\projects\sample-app.
 ```
 
 Restore in a new thread:
